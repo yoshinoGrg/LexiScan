@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /data/TOC/LexiScan/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /data/TOC/LexiScan
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_lexer.py::test_dfa[count1-IDENTIFIER-q1-True] PASSED          [  4%]
+tests/test_lexer.py::test_dfa[student_name-IDENTIFIER-q1-True] PASSED    [  8%]
+tests/test_lexer.py::test_dfa[123-INTEGER-q2-True] PASSED                [ 12%]
+tests/test_lexer.py::test_dfa[20.50-FLOAT-q4-True] PASSED                [ 16%]
+tests/test_lexer.py::test_dfa[12.-INVALID-q3-False] PASSED               [ 20%]
+tests/test_lexer.py::test_dfa[123abc-INVALID-qd-False] PASSED            [ 24%]
+tests/test_lexer.py::test_dfa[@-INVALID-qd-False] PASSED                 [ 28%]
+tests/test_lexer.py::test_dfa[-INVALID-q0-False] PASSED                  [ 32%]
+tests/test_lexer.py::test_dfa[_value-IDENTIFIER-q1-True] PASSED          [ 36%]
+tests/test_lexer.py::test_dfa[1.2.3-INVALID-qd-False] PASSED             [ 40%]
+tests/test_lexer.py::test_lexer[int a = 10;-5-0] PASSED                  [ 44%]
+tests/test_lexer.py::test_lexer[float b = 20.5;-5-0] PASSED              [ 48%]
+tests/test_lexer.py::test_lexer[int a = 123abc;-5-1] PASSED              [ 52%]
+tests/test_lexer.py::test_lexer[float b = 12.;-5-1] PASSED               [ 56%]
+tests/test_lexer.py::test_lexer[int c = @;-5-1] PASSED                   [ 60%]
+tests/test_lexer.py::test_lexer[a++;-3-0] PASSED                         [ 64%]
+tests/test_lexer.py::test_lexer[a >= 10-3-0] PASSED                      [ 68%]
+tests/test_lexer.py::test_lexer[// comment-0-0] PASSED                   [ 72%]
+tests/test_lexer.py::test_lexer[-0-0] PASSED                             [ 76%]
+tests/test_lexer.py::test_lexer[int a = 10;\nfloat b = 20.5;-10-0] PASSED [ 80%]
+tests/test_lexer.py::test_keyword_classification PASSED                  [ 84%]
+tests/test_lexer.py::test_longest_operator PASSED                        [ 88%]
+tests/test_lexer.py::test_line_tracking PASSED                           [ 92%]
+tests/test_lexer.py::test_column_tracking PASSED                         [ 96%]
+tests/test_lexer.py::test_analyzer_reset PASSED                          [100%]
+
+============================== 25 passed in 0.03s ==============================
